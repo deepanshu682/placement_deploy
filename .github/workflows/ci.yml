@@ -110,6 +110,8 @@ jobs:
           push: true
           no-cache: true
           tags: ${{ secrets.DOCKER_USERNAME }}/placement-frontend:latest
+          build-args: |
+            VITE_API_URL=https://placement-backend-lcny.onrender.com
 
   deploy:
     runs-on: ubuntu-latest
