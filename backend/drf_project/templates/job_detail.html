@@ -1,0 +1,37 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card p-4">
+
+    <h2>{{ job.title }}</h2>
+    <h5>{{ job.company.company_name }}</h5>
+
+    <p><strong>Location:</strong> {{ job.location }}</p>
+    <p><strong>Salary:</strong> {{ job.salary }}</p>
+    
+    <p><strong>Type:</strong> {{ job.job_type }}</p>
+    <p><strong>Deadline:</strong> {{ job.deadline }}</p>
+
+    <hr>
+
+    <p>{{ job.description }}</p>
+
+    <!-- APPLY FORM -->
+    <form method="POST">
+        {% csrf_token %}
+        {% if applied %}
+            <button class="btn btn-success" disabled>
+                Already Applied ✓
+            </button>
+        {% else %}
+            <button type="submit" class="btn btn-primary">
+                Apply Now
+            </button>
+        {% endif %}
+    </form>
+
+</div>
+
+{% endblock %}

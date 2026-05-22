@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Latest Opportunities</h2>
+
+<div class="row">
+    {% for job in jobs %}
+        <div class="col-md-4">
+            <div class="card p-3 mb-3">
+                <h5>
+                    <a href="{% url 'job-detail' job.id %}">
+                        {{ job.title }}
+                    </a>
+                </h5>
+                <p>{{ job.company.company_name }}</p>
+                <p>{{ job.location }}</p>
+                <p><strong>{{ job.salary }}</strong></p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

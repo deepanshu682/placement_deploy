@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Company Dashboard</h2>
+
+<h4>Your Posted Jobs</h4>
+
+<a href="{% url 'post-job' %}" class="btn btn-primary mb-3">
+    Post New Job
+</a>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Job Title</th>
+            <th>Location</th>
+            <th>Deadline</th>
+        </tr>
+    </thead>
+
+    <tbody>
+{% for job in jobs %}
+<tr>
+    <td>{{ job.title }}</td>
+    <td>{{ job.location }}</td>
+    <td>{{ job.deadline }}</td>
+
+    <!-- ADD THIS BLOCK HERE -->
+    <td>
+        <a href="{% url 'job-applicants' job.id %}"
+           class="btn btn-info btn-sm">
+            View Applicants
+        </a>
+
+        <a href="{% url 'delete-job' job.id %}"
+           class="btn btn-danger btn-sm">
+            Delete
+        </a>
+    </td>
+
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+{% endblock %}
