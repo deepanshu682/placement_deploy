@@ -25,6 +25,9 @@ import Register from './components/Register'
 import Login from './components/Login'
 import AuthProvider from './AuthProvider'
 import Dashboard from './components/protected/Dashboard'
+import BrowseJobs from './components/protected/BrowseJobs'
+import PostJob from './components/protected/PostJob'
+import Profile from './components/protected/Profile'
 import CounterUseEffect from './components/CounterUseEffect'
 import PrivateRoute from './PrivateRoute'
 import PublicRoute from './PublicRoute'
@@ -68,9 +71,12 @@ function App() {
             <Header/>
             <Routes>
               <Route path="/" element={<MainContent />}/>
-              <Route path="/register" element={<PublicRoute><Register /></PublicRoute>}/> // to load the Register component
+              <Route path="/register" element={<PublicRoute><Register /></PublicRoute>}/>
               <Route path="/login" element={<PublicRoute><Login /></PublicRoute>}/>
               <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+              <Route path="/jobs" element={<PrivateRoute><BrowseJobs /></PrivateRoute>} />
+              <Route path="/jobs/post" element={<PrivateRoute><PostJob /></PrivateRoute>} />
+              <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
             </Routes>
             <Footer/>
           </BrowserRouter>
